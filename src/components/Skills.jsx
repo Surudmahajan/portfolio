@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Float } from '@react-three/drei';
+import { useIsMobile } from '../utils';
 
 const skillsData = [
   {
@@ -68,6 +69,8 @@ function SkillGeometry({ color, geometry }) {
 }
 
 export default function Skills() {
+  const isMobile = useIsMobile();
+
   return (
     <section id="skills" className="py-32 relative bg-transparent overflow-hidden">
       <div className="container mx-auto px-6 max-w-6xl">
@@ -93,7 +96,7 @@ export default function Skills() {
               className="group relative bg-white/[0.02] border border-white/5 p-8 rounded-2xl hover:bg-white/[0.05] transition-all hover:border-white/20 hover:shadow-[0_0_30px_rgba(255,255,255,0.05)] overflow-hidden"
             >
               
-              <SkillGeometry color={group.color} geometry={group.geometry} />
+              {!isMobile && <SkillGeometry color={group.color} geometry={group.geometry} />}
 
               <h3 className="text-xl font-bold text-white mb-8 tracking-tight flex items-center gap-3 relative z-10">
                 <span className="w-8 h-[2px] bg-white/50 block" />

@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
 import { FiGithub } from 'react-icons/fi';
-import { cn } from '../utils';
+import { cn, useIsMobile } from '../utils';
 import { Canvas } from '@react-three/fiber';
 import { Sphere, MeshDistortMaterial } from '@react-three/drei';
 
@@ -65,6 +65,8 @@ function CardBlob({ color }) {
 }
 
 export default function Projects() {
+  const isMobile = useIsMobile();
+
   return (
     <section id="projects" className="py-32 relative bg-transparent overflow-hidden">
       <div className="container mx-auto px-6 max-w-7xl [perspective:2000px]">
@@ -96,8 +98,8 @@ export default function Projects() {
               className="group relative bg-white/[0.02] backdrop-blur-sm rounded-3xl overflow-hidden border border-white/5 hover:border-white/20 transition-all shadow-2xl hover:shadow-[0_20px_60px_rgba(255,255,255,0.05)] transform-gpu flex flex-col p-10 min-h-[400px]"
             >
               
-              {/* WebGL Distorted Sphere Background (Hover) */}
-              <CardBlob color={project.theme} />
+              {/* WebGL Distorted Sphere Background (Hover) - Only on Desktop */}
+              {!isMobile && <CardBlob color={project.theme} />}
 
               <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none overflow-hidden">
                 <h1 className="absolute -right-10 top-10 text-[100px] font-black text-white/[0.03] rotate-[-10deg] tracking-tighter select-none whitespace-nowrap">

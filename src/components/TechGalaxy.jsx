@@ -90,7 +90,7 @@ function GlobalTorus() {
 
   return (
     <mesh ref={meshRef} position={[0, -5, -25]}>
-      <torusKnotGeometry args={[18, 4, 300, 64]} />
+      <torusKnotGeometry args={[18, 4, 128, 32]} />
       <meshBasicMaterial color="#ffffff" wireframe transparent opacity={0.03} />
     </mesh>
   );
