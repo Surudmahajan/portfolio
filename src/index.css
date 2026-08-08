@@ -5,6 +5,10 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    color-scheme: dark;
+  }
+  
   body {
     @apply bg-background text-primary font-sans antialiased overflow-x-hidden;
   }
